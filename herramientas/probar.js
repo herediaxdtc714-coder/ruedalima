@@ -1,0 +1,20 @@
+// node herramientas/probar.js
+const assert = require('assert'), N = require('../nucleo.js');
+const lat = m => -12.09 + m / 110600, lon = m => -77.03 + m / (111320 * Math.cos(12.08 * Math.PI / 180));
+const via = { c: [[lat(0), lon(0)], [lat(1000), lon(0)]] }, ind = N.indexar([via]);
+const largo = h => [...h].reduce((s, t) => s + ind.trozos[t].m, 0);
+const recta = (a, b) => Array.from({ length: 51 }, (_, i) => [lat(a[0] + (b[0] - a[0]) * i / 50), lon(a[1] + (b[1] - a[1]) * i / 50)]);
+assert(Math.abs(largo(new Set(ind.trozos.keys())) - 1000) < 1);
+assert(Math.abs(largo(N.cubrir(ind, [recta([0, 8], [500, 8])])) - 500) < 40, 'a 8 m, cubre la mitad');
+assert(Math.abs(largo(N.cubrir(ind, [recta([500, 8], [0, 8])])) - 500) < 40, 'en sentido contrario también');
+assert.equal(N.cubrir(ind, [recta([500, -300], [500, 300])]).size, 0, 'cruzar no cuenta');
+assert.equal(N.cubrir(ind, [recta([0, 60], [1000, 60])]).size, 0, 'calle paralela a 60 m no cuenta');
+assert.equal(N.cubrir(ind, [[[lat(0), lon(0)], [lat(1000), lon(0)]]]).size, 0, 'hueco de señal de 1 km no cuenta');
+const p = (m, t, precision = 5) => ({ c: [lat(m), lon(0)], t: t * 1000, precision });
+assert.equal(N.filtrar(null, p(0, 0)), 0);
+assert.equal(N.filtrar(null, p(0, 0, 80)), null, 'mala precisión');
+assert.equal(N.filtrar(p(0, 0), p(2, 1)), null, 'temblor');
+assert.equal(N.filtrar(p(0, 0), p(500, 2)), null, 'salto');
+assert(Math.abs(N.filtrar(p(0, 0), p(10, 2)) - 10) < .1);
+assert(N.gpx({ nombre: 'A & <B>', segmentos: [[[1, 2, 0]]] }).includes('A &amp; &lt;B&gt;'));
+console.log('Todo bien');
