@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ruedalima: ciclovías de Lima</title>
+<meta name="description" content="Mapa de las ciclovías de Lima y Callao. Recórrelas, píntalas en tu mapa y reporta su estado.">
+<meta name="theme-color" content="#22282b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body data-vista="mapa">
+
+<nav class="barra" aria-label="Secciones">
+  <div class="marca"><img src="icono.svg" alt="" width="36" height="36"><span>Ruedalima</span></div>
+  <button data-ir="mapa" aria-current="page"><svg viewBox="0 0 24 24"><path d="M9 4 3 6.5v13L9 17l6 3 6-2.500v-13L15 7 9 4Zm0 0v13m6-10v13"/></svg>Mapa</button>
+  <button data-ir="avance"><svg viewBox="0 0 24 24"><path d="M4 20V11m5.3 9V5m5.4 15v-7M20 20V8"/></svg>Avance</button>
+  <button data-ir="rutas"><svg viewBox="0 0 24 24"><circle cx="6" cy="18.5" r="2.5"/><circle cx="18" cy="5.5" r="2.5"/><path d="M8.5 18.500H16a3.3 3.3 0 0 0 0-6.500H8a3.3 3.3 0 0 1 0-6.500h7.5"/></svg>Mis rutas</button>
+</nav>
+
+<main>
+  <div id="mapa" aria-label="Mapa de ciclovías de Lima"></div>
+
+  <div class="arriba">
+    <div class="buscador">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input id="buscar" type="search" placeholder="Busca una avenida o distrito" autocomplete="off" aria-label="Busca una avenida o distrito">
+    </div>
+    <ul id="resultados" hidden></ul>
+    <div class="filtros" id="filtros" role="group" aria-label="Tipos de ciclovía visibles">
+      <button data-tipo="0" aria-pressed="true"><i class="linea t0"></i>Separada</button>
+      <button data-tipo="1" aria-pressed="true"><i class="linea t1"></i>Carril pintado</button>
+      <button data-tipo="2" aria-pressed="true"><i class="linea t2"></i>Compartida</button>
+      <button data-tipo="r" aria-pressed="true"><i class="linea tr"></i>Recorrida</button>
+    </div>
+  </div>
+
+  <button id="ubicar" class="redondo" aria-label="Ir a mi ubicación"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg></button>
+  <button id="empezar" class="empezar">Empezar a rodar</button>
+
+  <section id="tablero" class="tablero" hidden aria-label="Recorrido en curso">
+    <p id="senal" class="senal" role="status">Buscando señal GPS…</p>
+    <div class="cifras">
+      <div class="grande"><b id="t-km">0.00</b><span>km</span></div>
+      <div><b id="t-tiempo">0:00</b><span>tiempo</span></div>
+      <div><b id="t-vel">0</b><span>km/h</span></div>
+    </div>
+    <div class="acciones">
+      <button id="reportar" class="b-linea">Reportar</button>
+      <button id="pausar" class="b-linea">Pausar</button>
+      <button id="terminar" class="b-lleno">Terminar</button>
+    </div>
+  </section>
+
+  <section id="panel-avance" class="panel" aria-label="Avance"></section>
+  <section id="panel-rutas" class="panel" aria-label="Mis rutas"></section>
+</main>
+
+<dialog id="hoja"></dialog>
+<div id="aviso" class="aviso" role="status" popover="manual"></div>
+<input id="archivo" type="file" accept=".json,application/json" hidden>
+
+<script src="vendor/leaflet.js"></script>
+<script src="nucleo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
